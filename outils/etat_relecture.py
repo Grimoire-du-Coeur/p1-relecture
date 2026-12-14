@@ -40,7 +40,7 @@ import urllib.request
 from pathlib import Path
 
 RACINE = Path(__file__).resolve().parent.parent
-DEPOT = "CodeByHaamza/P1-FR-PSP"
+DEPOT = "Grimoire-du-Coeur/P1-FR-PSP"
 # Le titre que `js/lecture.js` met dans l'issue qu'il prepare.
 # « Relecture : X » mais aussi « Relecture de `X` » : un relecteur
 # reecrit le titre, et #133 est passee a cote du suivi pour un

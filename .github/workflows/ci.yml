@@ -1,0 +1,74 @@
+# Verifications a chaque proposition de changement et a chaque envoi.
+#
+# Rien ici n'ecrit, rien n'appelle le reseau en dehors du clonage : on lit les
+# donnees, on compile les outils, on controle les modules de la page, puis on
+# lance les verifications du depot. Ni generer.py ni etat_relecture.py ne sont
+# lances, car ils reecrivent data/ ; c'est le travail de synchroniser.yml.
+
+name: Verifications
+
+on:
+  pull_request:
+  push:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verifier:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: "3.12"
+
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: "20"
+
+      - name: Les JSON se lisent-ils ?
+        run: |
+          python - <<'PY'
+          import json, sys
+          from pathlib import Path
+          fichiers = sorted(Path('data').rglob('*.json'))
+          mauvais = 0
+          for f in fichiers:
+              try:
+                  json.loads(f.read_text(encoding='utf-8'))
+              except Exception as e:
+                  mauvais += 1
+                  print(f"::error file={f.as_posix()}::{e}")
+          print(f"{len(fichiers)} fichiers JSON, {mauvais} illisibles")
+          if mauvais or not fichiers:
+              sys.exit(1)
+          PY
+
+      - name: Les outils Python se compilent-ils ?
+        run: python -m py_compile verifier_donnees.py outils/*.py
+
+      - name: Les modules de la page se lisent-ils ?
+        # Lecture sur l'entree standard, expres : sans package.json, cela
+        # force le mode module (ESM), comme le navigateur.
+        run: |
+          for f in js/*.js outils/*.mjs; do
+            node --input-type=module --check < "$f" || { echo "::error file=$f::syntaxe"; exit 1; }
+          done
+
+      - name: Verification des donnees
+        run: python verifier_donnees.py
+
+      - name: Verification de la page
+        run: node outils/verifier_page.mjs
+
+      - name: Verification du rendu
+        run: node outils/verifier_rendu.mjs

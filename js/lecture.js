@@ -15,7 +15,7 @@ const RANGEMENT_PANIER = "p1fr-relecture-panier";
 // Ou on en etait, script par script. Un script fait une centaine de repliques :
 // on le quitte et on y revient, c'est la regle, pas l'exception.
 const RANGEMENT_PLACE = "p1fr-relecture-place";
-const DEPOT = "https://github.com/CodeByHaamza/P1-FR-PSP";
+const DEPOT = "https://github.com/Grimoire-du-Coeur/P1-FR-PSP";
 
 const ZONES = {
   dialogues: "Dialogues",
@@ -86,7 +86,7 @@ function reglesDeNommage(contraintes) {
     <summary>Les règles des noms — <b>à lire une fois</b></summary>
     <ul>${puces}</ul>
     <p>Le texte complet :
-      <a href="https://github.com/CodeByHaamza/P1-FR-PSP/blob/main/docs/REGLES.md"
+      <a href="${DEPOT}/blob/main/docs/REGLES.md"
          target="_blank" rel="noopener">docs/REGLES.md</a>.</p>
   </details>`;
 }
