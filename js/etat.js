@@ -32,7 +32,7 @@
    sont dans la base, qui est faite pour ça.
    ========================================================================= */
 
-const DEPOT = "CodeByHaamza/P1-FR-PSP";
+const DEPOT = "Grimoire-du-Coeur/P1-FR-PSP";
 // « Relecture : X » mais aussi « Relecture de `X` » : un relecteur
 // reecrit le titre, et une issue passe a cote du suivi pour un
 // deux-points manquant.

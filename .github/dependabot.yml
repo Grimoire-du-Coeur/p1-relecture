@@ -1,0 +1,11 @@
+# Les actions GitHub sont figees sur un SHA complet : sans aide, elles
+# vieilliraient en silence. Dependabot propose chaque semaine la mise a jour,
+# que l'on relit avant de fusionner.
+version: 2
+updates:
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    commit-message:
+      prefix: "ci"

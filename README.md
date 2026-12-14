@@ -10,18 +10,18 @@ envoie ses propositions groupées.
 
 `100 % statique` · `HTML/CSS/JS` · `zéro build` · `zéro dépendance`
 
-**→ [Ouvrir l'outil](https://codebyhaamza.github.io/p1-relecture/)**
+**→ [Ouvrir l'outil](https://grimoire-du-coeur.github.io/p1-relecture/)**
 
 </div>
 
 > Projet de fans, gratuit et non commercial. *Shin Megami Tensei: Persona* © Atlus / SEGA.
-> Traduction : **[CodeByHaamza/P1-FR-PSP](https://github.com/CodeByHaamza/P1-FR-PSP)**
+> Traduction : **[Grimoire-du-Coeur/P1-FR-PSP](https://github.com/Grimoire-du-Coeur/P1-FR-PSP)**
 
 ---
 
 ## Relire, concrètement
 
-1. Le [sommaire](https://codebyhaamza.github.io/p1-relecture/) montre les 284 scripts.
+1. Le [sommaire](https://grimoire-du-coeur.github.io/p1-relecture/) montre les 284 scripts.
    Le filtre **Pas encore relus** mène directement au travail qui reste.
 2. **Je prends ce script** ouvre une issue sur le dépôt, même vide : c'est elle
    qui réserve. Sans ce geste, le suivi ne démarrait qu'à l'**envoi** des
@@ -152,6 +152,8 @@ l'outil dit faux une fois ne lui fait plus confiance. `verifier_rendu` compare l
 découpage en lignes de `rendu.js` à celui de `mesure.js`, parce qu'une page qui
 montre trois lignes et en contrôle quatre laisse passer la quatrième sans un
 mot.
+
+Ces trois contrôles, plus une lecture JSON de `data/`, une compilation des outils Python et une vérification de syntaxe des modules de `js/`, tournent désormais à chaque push et à chaque pull request, via `.github/workflows/ci.yml`. Les actions y sont épinglées par SHA de commit, et Dependabot (`.github/dependabot.yml`) les tient à jour.
 
 ## Les portraits
 
