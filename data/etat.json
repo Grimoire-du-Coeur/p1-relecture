@@ -1,7 +1,7 @@
 {
- "_source": "issues « Relecture : … » de CodeByHaamza/P1-FR-PSP",
+ "_source": "issues « Relecture : … » de Grimoire-du-Coeur/P1-FR-PSP",
  "_regle": "issue fermee = relu ; issue ouverte = quelqu'un s'en occupe",
- "depot": "CodeByHaamza/P1-FR-PSP",
+ "depot": "Grimoire-du-Coeur/P1-FR-PSP",
  "scripts": {
   "eboot__EBOOT_003": {
    "relu": true,
