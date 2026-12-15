@@ -1,0 +1,22 @@
+# Fins de ligne : LF dans le depot comme dans la copie de travail, quel que
+# soit le systeme. Les donnees sont regenerees sous Linux par le workflow ;
+# un CRLF venu d'un poste Windows ferait bouger des fichiers sans raison.
+*.json text=auto eol=lf
+*.js   text=auto eol=lf
+*.mjs  text=auto eol=lf
+*.py   text=auto eol=lf
+*.html text=auto eol=lf
+*.css  text=auto eol=lf
+*.md   text=auto eol=lf
+
+# Polices et images : jamais de conversion, jamais de diff texte.
+*.woff2 binary
+*.woff  binary
+*.ttf   binary
+*.otf   binary
+*.webp  binary
+*.png   binary
+*.jpg   binary
+*.jpeg  binary
+*.gif   binary
+*.ico   binary

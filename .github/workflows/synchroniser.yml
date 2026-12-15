@@ -42,6 +42,9 @@ concurrency:
 jobs:
   synchroniser:
     runs-on: ubuntu-latest
+    # Un passage prend moins d'une minute : au-dela de dix, quelque chose est
+    # bloque, et mieux vaut echouer que retenir la file de `concurrency`.
+    timeout-minutes: 10
     steps:
       - name: Le site
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
@@ -57,7 +60,7 @@ jobs:
           python-version: "3.12"
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
-          node-version: "20"
+          node-version: "22"
 
       - name: Refabriquer les donnees
         run: python outils/generer.py --trad traduction/trad
