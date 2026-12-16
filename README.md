@@ -16,6 +16,7 @@ envoie ses propositions groupées.
 
 > Projet de fans, gratuit et non commercial. *Shin Megami Tensei: Persona* © Atlus / SEGA.
 > Traduction : **[Grimoire-du-Coeur/P1-FR-PSP](https://github.com/Grimoire-du-Coeur/P1-FR-PSP)**
+> Page du projet : **[personalegrimoireducoeur.fr/p1](https://personalegrimoireducoeur.fr/p1/)**
 
 ---
 
